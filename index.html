@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Blog</title>
+  <style>
+    
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('images (3).jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+
+    header {
+  background-color: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+   header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.search-bar {
+  margin-top: 10px;
+}
+
+
+    
+    .search-bar input {
+      padding: 8px 12px;
+      width: 300px;
+      max-width: 80%;
+      border-radius: 20px;
+      border: none;
+      font-size: 14px;
+    }
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.3); /* Semi-transparent white */
+  backdrop-filter: blur(10px);          /* Optional: adds blur for glass effect */
+  margin: 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.4); /* Light semi-transparent border */
+}
+
+
+.hero .text {
+  max-width: 700px;
+  padding: 20px;
+  color: #000000;
+}
+
+
+
+.hero-title {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #333;
+  padding-bottom: 60px;
+}
+
+.hero-desc {
+  text-align: start;
+  font-size: 16px;
+  color: #000000;
+  line-height: 1.6;
+}
+
+
+    
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .article {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      height: 300px;
+      padding: 20px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      overflow: hidden;
+    }
+
+    .article::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5); /* Transparency overlay */
+      z-index: 1;
+      border-radius: 10px;
+    }
+
+    .article .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .article:hover {
+      transform: scale(1.02);
+    }
+
+    .article h2, .article .meta, .article p {
+      text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+    }
+
+    .article a {
+      color: #FFD700;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .article a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: rgba(0, 0, 0, 0.8);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Blog</h1>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search articles by title..." />
+    </div>
+  </header>
+
+ <section class="hero">
+  <div class="text">
+    <h1 class="hero-title">Welcome to my Blog</h1>
+    <h3 class="hero-desc">
+      Hi there! Welcome to my blog — a space where <br>
+      I share articles on web development, programming tips, <br>
+      and creative coding projects. Every post here is <br>
+      dynamically powered using JavaScript, making this blog <br>
+      as interactive as the code behind it. <br>
+      Dive in and explore articles on Tourism, Web Development, and AI innovations.
+    </h3>
+  </div>
+</section>
+
+  </section>
+
+  <section class="articles" id="articles-container"></section>
+
+  <footer>&copy; 2025 My Blog. All rights reserved.</footer>
+
+  <script>
+    const articles = [
+      {
+        id: 1,
+        title: "Beach Tourism Project",
+        date: "July 15, 2025",
+        author: "Ashok Kumar",
+        description: "Smart beach tourism with digital enhancements for a better tourist experience.",
+        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+      },
+      {
+        id: 2,
+        title: "Modern Web Development Trends",
+        date: "July 18, 2025",
+        author: "Priya Sharma",
+        description: "Latest tools and frameworks shaping modern web development.",
+        image: "modern.jpg"
+      },
+      {
+        id: 3,
+        title: "AI-Based Smart Systems",
+        date: "July 25, 2025",
+        author: "Dr. Neha Patel",
+        description: "Explore how AI is transforming industries with real-time applications.",
+        image: "ai.jpg"
+      }
+    ];
+
+    const container = document.getElementById("articles-container");
+
+    function displayArticles(filteredArticles) {
+      container.innerHTML = "";
+      filteredArticles.forEach(article => {
+        const div = document.createElement("div");
+        div.className = "article";
+        div.style.backgroundImage = `url('${article.image}')`;
+        div.innerHTML = `
+          <div class="content">
+            <h2>${article.title}</h2>
+            <div class="meta">By ${article.author} | ${article.date}</div>
+            <p>${article.description}</p>
+            <a href="article.html?id=${article.id}">Read more</a>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    displayArticles(articles); // Initial render
+
+    // Search functionality
+    document.getElementById("searchInput").addEventListener("input", function() {
+      const query = this.value.toLowerCase();
+      const filtered = articles.filter(article =>
+        article.title.toLowerCase().includes(query)
+      );
+      displayArticles(filtered);
+    });
+
+    // Store in localStorage for article.html access
+    localStorage.setItem("blogArticles", JSON.stringify(articles));
+  </script>
+
+</body>
+</html>
